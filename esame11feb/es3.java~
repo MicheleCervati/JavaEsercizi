@@ -1,0 +1,39 @@
+/*
+Scrivere un metodo ricorsivo che presi in input un array A di numeri interi ≥0 (non si
+richiedono controlli) e un numero double K ritorni il massimo elemento di A che sia minore o
+uguale di K. Se tutti i valori di A sono maggiori di K, deve ritornare -1. E’ possibile fare
+overloading del metodo, ma non è ammesso usare metodi ausiliari.
+Ad es., se A = [57, 8, 4, 21, 10, 0] e K = 18.3, il metodo deve restituire 10.
+E’ possibile fare overloading del metodo, ma non è ammesso usare metodi ausiliari
+
+*/
+
+class es3{
+	
+	private static int max = 0;
+	
+	static int TrovaMassimo(int[] A, double k, int posizione){
+		if(A[posizione] < k && A[posizione] > max){
+			max = A[posizione];	
+		}
+		
+		if(posizione < A.length-1){
+			TrovaMassimo(A, k, posizione+1);
+		}
+		
+		return max;
+	}
+	
+	static int TrovaMassimo(int [] A, double k){
+		return TrovaMassimo(A, k, 0);
+	}
+
+	static void main(String[] args){
+	
+	int[] A = {57, 8, 4, 21, 10, 0};
+	double k = 18.3;
+	
+	System.out.println("Il max minore di k e': " + TrovaMassimo(A,k));
+	}
+
+}

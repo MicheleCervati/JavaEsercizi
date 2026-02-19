@@ -1,0 +1,53 @@
+/*
+hiedere un intero N>0 da tastiera (non si richiedono controlli) e stampare una matrice
+(2N+1)⨯(2N+1) di zeri e uni a “rombo”, ad esempio se N = 3 va stampata la matrice 7⨯7:
+0001000
+0011100
+0111110
+1111111
+0111110
+0011100
+0001000
+E’ ammessa la definizione di metodi ausiliari.
+*/
+
+import java.util.*;
+import java.io.*;
+
+
+class es2{
+	
+	static void main(String[] args){
+		
+		int N;
+		
+		Scanner scan = new Scanner(System.in);
+		
+		System.out.println("inserisci un numero maggiore di 0: ");
+		N = scan.nextInt();
+		
+		for(int i = 0; i <  ((2*N) +1); i++){
+			
+			for(int j = 0; j < ((2*N) +1); j++){
+				
+				
+				if(i < N+1){
+				if(j == N + i || j == N - i){
+					System.out.print(1);
+				}else{
+				System.out.print(0);
+				}
+				}
+			
+			}
+			
+			System.out.println(" ");
+		
+		}
+		
+		
+		
+		
+	}
+
+}

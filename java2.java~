@@ -1,0 +1,56 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class java2 {
+
+    public static void main(String[] args) {
+        
+        ArrayList<String> stringhe = new ArrayList<String>();
+        Scanner scan = new Scanner(System.in); 
+        String s1 = "";
+
+        do {
+            System.out.println("insersci na stringa: ");
+            s1 = scan.nextLine();
+            if(s1.length() > 10){
+                stringhe.add(s1);
+            } else {
+                break;
+            }
+        } while (true);
+        
+        double avgVocali = calcAvgVocaliArray(stringhe);
+        
+        for(int i = 0; i < stringhe.size(); i++){
+            if(calcAvgVocali(stringhe.get(i)) > avgVocali){
+                System.out.println(i + ". " + stringhe.get(i));
+            }
+        }
+    }
+    
+    
+    public static double calcAvgVocaliArray(ArrayList<String> stringhe) {
+        double somma = 0;
+        
+        for(int i = 0; i < stringhe.size(); i++){
+            somma += calcAvgVocali(stringhe.get(i));
+        }
+        
+        return somma / stringhe.size();
+    }
+    
+    
+    public static double calcAvgVocali(String stringa) {
+        int somma = 0;
+        
+        for(int i = 0; i < stringa.length(); i++){
+            if(stringa.charAt(i) == 'a' || stringa.charAt(i) == 'e'
+            || stringa.charAt(i) == 'i' || stringa.charAt(i) == 'o'
+            || stringa.charAt(i) == 'u'){
+                somma++;    
+            }
+        }
+        
+        return (double) somma / stringa.length();
+    }
+}
